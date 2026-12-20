@@ -102,6 +102,17 @@ CureMeChat/
 └── README.md
 ```
 
+## Screenshots
+
+<img width="1080" height="2340" alt="Screenshot_2026-12-21-01-18-17-293_com nitin1 curemechat" src="https://github.com/user-attachments/assets/50db19b1-a9fb-41e5-b2a5-20b064a5a5a3" />
+
+
+<img width="1080" height="2340" alt="Screenshot_2026-12-21-01-17-45-450_com nitin1 curemechat" src="https://github.com/user-attachments/assets/c0199d3e-5d4b-4e73-8b1c-345ecdff3bdc" />
+
+<img width="1080" height="2340" alt="Screenshot_2026-12-21-01-17-52-338_com nitin1 curemechat" src="https://github.com/user-attachments/assets/b69d989f-cffa-4f95-a271-2015a7c86796" />
+
+
+
 ## Installation and Setup
 
 ### Prerequisites
