@@ -1,56 +1,232 @@
-# Welcome to your Expo app 👋
+# CureMeChat – React Native Group Chat App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A lightweight, WhatsApp-inspired group chat application built using **React Native, Expo, and TypeScript**. The application provides a simple group messaging experience with interactive polls, quoted replies, route previews, and local message persistence.
 
-## Get started
+This project is designed as an offline-capable chat application demo. It does not require user authentication, a backend server, or real-time network communication.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+### 1. Group Chat
 
-2. Start the app
+- WhatsApp-inspired group chat interface.
+- Display incoming and outgoing messages.
+- Sender names and avatar indicators.
+- Send text messages instantly.
+- Automatically scroll to the latest message.
 
-   ```bash
-   npx expo start
-   ```
+### 2. Quoted Replies
 
-In the output, you'll find options to open the app in a
+- Reply to a specific message.
+- Display the original message as a quoted preview.
+- Maintain the relationship between the original message and its reply.
+- Cancel reply mode before sending.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### 3. Interactive Polls
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Display polls inside the chat conversation.
+- Vote for available poll options.
+- Change your vote.
+- Show vote counts and percentage-based result bars.
+- Highlight the selected option.
+- Display poll voting status.
 
-## Get a fresh project
+### 4. Route Preview
 
-When you're ready, run:
+- Display a route or hiking trail preview inside the conversation.
+- Show route information and a map-style preview.
+- Render route cards as part of the chat timeline.
 
-```bash
-npm run reset-project
+### 5. Typing Indicator
+
+- Display a typing indicator in the conversation.
+- Simulate another group member typing.
+
+### 6. Local Data Persistence
+
+- Store chat messages using AsyncStorage.
+- Persist poll votes and message replies.
+- Restore saved messages when reopening the application.
+- Core chat functionality works offline after installation.
+
+### 7. Responsive UI
+
+- Keyboard-aware chat layout.
+- Safe area support.
+- Scrollable message list.
+- Reusable and modular components.
+
+## Tech Stack
+
+| Technology                     | Purpose                                  |
+| ------------------------------ | ---------------------------------------- |
+| React Native                   | Cross-platform mobile development        |
+| Expo                           | Development and native app build tooling |
+| TypeScript                     | Type safety                              |
+| Expo Router                    | Application navigation                   |
+| AsyncStorage                   | Local data persistence                   |
+| React Hooks                    | State and lifecycle management           |
+| React Native Safe Area Context | Safe area handling                       |
+| Expo Vector Icons              | UI icons                                 |
+
+## Project Structure
+
+```text
+CureMeChat/
+├── app/
+│   ├── _layout.tsx
+│   └── index.tsx
+├── src/
+│   ├── components/
+│   │   ├── chat/
+│   │   │   ├── ChatHeader.tsx
+│   │   │   ├── ChatInputFooter.tsx
+│   │   │   ├── MessageBubble.tsx
+│   │   │   ├── ReplyPreview.tsx
+│   │   │   └── TypingIndicator.tsx
+│   │   ├── poll/
+│   │   │   └── PollCard.tsx
+│   │   └── route/
+│   │       └── RoutePreviewCard.tsx
+│   ├── data/
+│   │   └── initialMessages.ts
+│   ├── services/
+│   │   └── storageService.ts
+│   ├── types/
+│   │   └── chat.types.ts
+│   └── utils/
+│       └── pollUtils.ts
+├── assets/
+├── app.json
+├── eas.json
+├── package.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Installation and Setup
 
-### Other setup steps
+### Prerequisites
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Make sure the following tools are installed:
 
-## Learn more
+- Node.js (version supported by your Expo SDK)
+- npm
+- Expo CLI through `npx`
+- Android Studio or an Android device
+- Expo Go (optional, for compatible development builds)
 
-To learn more about developing your project with Expo, look at the following resources:
+### 1. Clone the repository
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+git clone <URL>
+cd CureMeChat
+```
 
-## Join the community
+### 2. Install dependencies
 
-Join our community of developers creating universal apps.
+```bash
+npm install
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 3. Install Expo dependencies
+
+```bash
+npx expo install
+```
+
+If required, install AsyncStorage:
+
+```bash
+npx expo install @react-native-async-storage/async-storage
+```
+
+### 4. Start the application
+
+```bash
+npx expo start
+```
+
+Run on Android:
+
+```bash
+npx expo start --android
+```
+
+Run on iOS:
+
+```bash
+npx expo start --ios
+```
+
+## Build Android APK
+
+The project uses Expo Application Services (EAS) to generate an installable Android APK.
+
+### 1. Install EAS CLI
+
+```bash
+npm install -g eas-cli
+```
+
+### 2. Login to Expo
+
+```bash
+eas login
+```
+
+### 3. Configure EAS
+
+```bash
+eas build:configure
+```
+
+### 4. Configure `eas.json`
+
+```json
+{
+  "cli": {
+    "version": ">= 16.0.0"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    }
+  }
+}
+```
+
+### 5. Generate APK
+
+```bash
+eas build --platform android --profile preview
+```
+
+After the build completes, download the APK from the Expo build page and install it on an Android device.
+
+## Application Limitations
+
+- This is a standalone demo application.
+- No user authentication or backend integration.
+- No real-time messaging between multiple devices.
+- Typing status is simulated locally.
+- Route preview uses sample data rather than live navigation.
+- Messages and poll data are stored locally on the device.
+
+## Testing Checklist
+
+- [ ] Application launches successfully on Android.
+- [ ] Users can send text messages.
+- [ ] Users can reply to existing messages.
+- [ ] Quoted message context is displayed correctly.
+- [ ] Users can vote and change poll votes.
+- [ ] Poll results update correctly.
+- [ ] Route preview is displayed correctly.
+- [ ] Typing indicator is visible.
+- [ ] Messages and poll selections persist after restarting the app.
+- [ ] Core functionality works without an internet connection.
+
+## Author
+
+Developed as a React Native Developer Assignment using Expo and TypeScript.
